@@ -1,0 +1,12 @@
+# -INCLUDE-
+App/include/GLFW/**
+App/include/glm/**
+App/include/stb_image/**
+App/include/tiny_object_loader/**
+App/include/VULKAN/**
+
+# -LIB-
+App/lib/**
+App/res/models/**
+App/res/textures/**
+App/vendor/imgui/**
