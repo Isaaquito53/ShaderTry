@@ -26,18 +26,17 @@ namespace Engine {
 
 			if (enginePipeline.m_loadShaders)
 			{
-				std::string fragment = std::string(enginePipeline.m_fragmentLoaded);
-				const std::string filepath = "App/res/shaders/" + fragment + ".frag";
-				std::ifstream file(filepath, std::ios::ate | std::ios::binary);
+				const std::string fragment = std::string(enginePipeline.m_fragmentLoaded);
+				std::ifstream file(fragment, std::ios::ate | std::ios::binary);
 
 				if (file.is_open())
 				{
 					recreateSwapChain();
 					enginePipeline.destroyShaders(engineInstance.GetEngineDevice().GetDevice());
-					std::string sCall = "C:/VulkanSDK/1.4.304.1/Bin/glslc.exe App/res/shaders/" + fragment + ".frag -o App/res/shaders/" + fragment + ".frag.spv";
+					std::string sCall = "C:/VulkanSDK/1.4.304.1/Bin/glslc.exe " + fragment + " -o App/res/shaders/current.frag.spv";
 					const char* cCall = sCall.c_str();
 					system(cCall);
-					enginePipeline.createGraphicsPipeline("App/res/shaders/simple_shader.vert.spv", filepath+".spv",
+					enginePipeline.createGraphicsPipeline("App/res/shaders/simple_shader.vert.spv", "App/res/shaders/current.frag.spv",
 						engineInstance.GetEngineDevice().GetDevice());
 				}
 				enginePipeline.m_loadShaders = false;
@@ -46,7 +45,10 @@ namespace Engine {
 			{
 				std::string loadFragment = std::string(enginePipeline.m_fragmentLoaded);
 				std::string saveFragment = std::string(enginePipeline.m_fragmentSaved);
-				std::string sCall = "copy \".\\App\\shaders\\" + loadFragment + ".frag\" \".\\App\\shaders\\" + saveFragment + ".frag\"";
+				std::string filter = ".frag";
+				if (!std::equal(filter.rbegin(), filter.rend(), saveFragment.rbegin()))
+					saveFragment += filter;
+				std::string sCall = "copy \"" + loadFragment + "\" \"" + saveFragment + "\"";
 				const char* cCall = sCall.c_str();
 				system(cCall);
 				enginePipeline.m_saveShaders = false;
@@ -128,7 +130,7 @@ namespace Engine {
 
 		//std::cout << time << std::endl;
 		enginePipeline.updateUniformBuffer(crrntFrame, engineInstance.GetEngineSwapchain().GetExtent(), time, xpos, ypos);
-		enginePipeline.recordCommandBuffer(crrntFrame, imageIndex, engineInstance.GetEngineSwapchain().GetExtent(), crrntFrame);
+		enginePipeline.recordCommandBuffer(crrntFrame, imageIndex, engineInstance.GetEngineSwapchain().GetExtent(), crrntFrame, engineWindow.GetWindow());
 
 		vkResetFences(engineInstance.GetEngineDevice().GetDevice(), 1, enginePipeline.GetFence(crrntFrame));
 

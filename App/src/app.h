@@ -23,7 +23,7 @@ namespace Engine {
 
 		EngineWindow engineWindow{ WIDTH, HEIGHT, "DigitalDistance" };
 		EngineInstance engineInstance{engineWindow.GetWindow()};
-		EnginePipeline enginePipeline{ "App/res/shaders/simple_shader.vert.spv", "App/res/shaders/simple_shader.frag.spv", 
+		EnginePipeline enginePipeline{ "App/res/shaders/default.vert.spv", "App/res/shaders/default.frag.spv", 
 			engineInstance.GetEngineSwapchain().GetFormat(), engineInstance.GetEngineDevice().GetDevice(), 
 			engineInstance.GetEngineSwapchain().GetImageViews(), engineInstance.GetEngineSwapchain().GetExtent(),
 			engineInstance.GetEngineDevice().findQueueFamilies(engineInstance.GetEngineDevice().GetPhysicalDevice(), 
