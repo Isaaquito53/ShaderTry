@@ -1,13 +1,13 @@
 ## Folders:
 
 ### include
-You should add right here a "include" folder and add the folowing things inside it:
+You should add right here a "include" folder and add the following things inside it:
 - GLFW: "glfw3.h" and "glfw3native.h"
 - glm: all the files from the official glm github.
-- VULKAN: the "vulkan" folder that you can find inside the "include" folder from the Vulkan SDK (version 1.4.304.1)
+- VULKAN: the "vulkan" folder that you can find inside the "include" folder from the Vulkan SDK (1.4.304.1 version)
 
 ### lib
-You should add right here a "lib" folder and add the following .lib inside:
+You should add right here a "lib" folder and add the following .lib inside it:
 - glfw3.lib
 - vulkan-1.lib
 
