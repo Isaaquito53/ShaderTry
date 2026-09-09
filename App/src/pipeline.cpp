@@ -472,7 +472,9 @@ namespace Engine {
 		// Use a local stagingBuffer and copy it to the vertexBuffer
 		VkBuffer stagingBuffer;
 		VkDeviceMemory stagingBufferMemory;
-		createBuffer(bufferSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, stagingBuffer, stagingBufferMemory, device, physicalDevice);
+		createBuffer(bufferSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, 
+			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, 
+			stagingBuffer, stagingBufferMemory, device, physicalDevice);
 
 		// Filling the stagingBuffer
 		void* data;
@@ -480,7 +482,9 @@ namespace Engine {
 		memcpy(data, vertices.data(), (size_t)bufferSize);
 		vkUnmapMemory(device, stagingBufferMemory);
 
-		createBuffer(bufferSize, VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, vertexBuffer, vertexBufferMemory, device, physicalDevice);
+		createBuffer(bufferSize, VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, 
+			VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT | VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, 
+			vertexBuffer, vertexBufferMemory, device, physicalDevice);
 
 		// Copy the local stagingBuffer to the vertexBuffer
 		copyBuffer(stagingBuffer, vertexBuffer, bufferSize, device, graphicsQueue);
@@ -488,6 +492,22 @@ namespace Engine {
 		// Free the local stagingBuffer
 		vkDestroyBuffer(device, stagingBuffer, nullptr);
 		vkFreeMemory(device, stagingBufferMemory, nullptr);
+	}
+
+	void EnginePipeline::updateVertexBuffer(VkDevice device, VkExtent2D swapChainExtent)
+	{
+		VkDeviceSize bufferSize = sizeof(vertices[0]) * vertices.size();
+		// Map the buffer
+		void* data;
+		vkMapMemory(device, vertexBufferMemory, 0, bufferSize, 0, &data);
+		Vertex* gpuData = static_cast<Vertex*>(data);
+		// Update data by obtainig the aspect ratio
+		float aspectRatio = float(swapChainExtent.width) / float(swapChainExtent.height);
+		std::vector<float> normalizedPosX = { -1.0, 1.0, 1.0, -1.0 };
+		for (uint32_t i = 0; i < vertices.size(); i++)
+			gpuData[i].pos.x = normalizedPosX[i] * aspectRatio;
+		// Unmap buffer
+		vkUnmapMemory(device, vertexBufferMemory);
 	}
 
 	void EnginePipeline::createIndexBuffer(VkDevice device, VkPhysicalDevice physicalDevice, VkQueue graphicsQueue)
