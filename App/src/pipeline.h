@@ -42,6 +42,7 @@ namespace Engine {
 		void recordCommandBuffer(unsigned int cmdBufferIndex, uint32_t imageIndex, 
 			VkExtent2D swapChainExtent, uint32_t crrntFrame);
 
+		void updateVertexBuffer(VkDevice device, VkExtent2D swapChainExtent);
 		void updateUniformBuffer(uint32_t currentImage, VkExtent2D swapChainExtent, float time, double xpos, double ypos);
 
 		VkCommandBuffer beginSingleTimeCommands(VkDevice device);

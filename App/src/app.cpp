@@ -214,6 +214,10 @@ namespace Engine {
 		// Create Framebuffers
 		enginePipeline.createFramebuffers(engineInstance.GetEngineDevice().GetDevice(),
 			engineInstance.GetEngineSwapchain().GetImageViews(), engineInstance.GetEngineSwapchain().GetExtent());
+
+		// Update Vertex shader resolution
+		enginePipeline.updateVertexBuffer(engineInstance.GetEngineDevice().GetDevice(), 
+			engineInstance.GetEngineSwapchain().GetExtent());
 	}
 
 	App::~App()

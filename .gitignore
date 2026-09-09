@@ -10,3 +10,9 @@ App/lib/**
 App/res/models/**
 App/res/textures/**
 App/vendor/imgui/**
+
+# -VS-
+.vs/
+bin-int/
+imgui.ini
+ShaderTry.*
