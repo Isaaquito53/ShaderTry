@@ -24,8 +24,8 @@ namespace Engine {
 		int m_showImGUI = 0;
 		bool m_loadShaders = false;
 		bool m_saveShaders = false;
-		char m_fragmentLoaded[50] = "";
-		char m_fragmentSaved[50] = "";
+		std::string m_fragmentLoaded = "default.frag";
+		std::string m_fragmentSaved = "";
 
 		EnginePipeline(const std::string& vertFilepath, const std::string& fragFilepath, VkFormat swapChainImageFormat, 
 			VkDevice device, std::vector<VkImageView> swapChainImageViews, VkExtent2D swapChainExtent,
@@ -40,7 +40,7 @@ namespace Engine {
 		void destroySwapChainFramebuffers(VkDevice device);
 
 		void recordCommandBuffer(unsigned int cmdBufferIndex, uint32_t imageIndex, 
-			VkExtent2D swapChainExtent, uint32_t crrntFrame);
+			VkExtent2D swapChainExtent, uint32_t crrntFrame, GLFWwindow* window);
 
 		void updateVertexBuffer(VkDevice device, VkExtent2D swapChainExtent);
 		void updateUniformBuffer(uint32_t currentImage, VkExtent2D swapChainExtent, float time, double xpos, double ypos);
@@ -137,6 +137,6 @@ namespace Engine {
 		VkDeviceMemory depthImageMemory;
 		VkImageView depthImageView;
 
-		void showImGuiOptions(unsigned int cmdBufferIndex);
+		void showImGuiOptions(unsigned int cmdBufferIndex, GLFWwindow* window);
 	};
 }

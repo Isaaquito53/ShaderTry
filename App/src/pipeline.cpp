@@ -23,6 +23,7 @@
 #include "imgui/imgui_internal.h"
 #include "imgui/imgui_impl_glfw.h"
 #include "imgui/imgui_impl_vulkan.h"
+#include "FileDialog.h"
 
 const std::string MODEL_PATH = "App/res/models/sphere.obj";
 const std::string TEXTURE_PATH = "App/res/textures/texture.jpg";
@@ -1000,7 +1001,7 @@ namespace Engine {
 		}
 	}
 
-	void EnginePipeline::showImGuiOptions(unsigned int cmdBufferIndex)
+	void EnginePipeline::showImGuiOptions(unsigned int cmdBufferIndex, GLFWwindow* window)
 	{
 		ImGui_ImplVulkan_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
@@ -1012,17 +1013,29 @@ namespace Engine {
 			//ImGui::ShowDemoWindow();
 			ImGui::Begin("Try different songs");
 
-			if (ImGui::Button("Load song"))
+			if (ImGui::Button("Load shader..."))
 			{
-				m_loadShaders = true;
+				std::string loaded = FileDialog::OpenFile("Fragment Shader (*.frag)\0*.frag\0", window);
+				if (!loaded.empty())
+				{
+					m_fragmentLoaded = loaded;
+					m_loadShaders = true;
+				}
 			}
 				
-			ImGui::InputText("Loaded song", m_fragmentLoaded, 50);
+			//ImGui::InputText("Loaded song", m_fragmentLoaded, 50);
 
-			if (ImGui::Button("Save song"))
-				m_saveShaders = true;
+			if (ImGui::Button("Save shader..."))
+			{
+				std::string saved = FileDialog::SaveFile("Fragment Shader (*.frag)\0*.frag\0", window);
+				if (!saved.empty())
+				{
+					m_fragmentSaved = saved;
+					m_saveShaders = true;
+				}
+			}
 
-			ImGui::InputText("Saved song", m_fragmentSaved, 50);
+			//ImGui::InputText("Saved song", m_fragmentSaved, 50);
 
 			ImGui::Separator();
 
@@ -1041,7 +1054,7 @@ namespace Engine {
 	}
 
 	void EnginePipeline::recordCommandBuffer(unsigned int cmdBufferIndex, uint32_t imageIndex, 
-		VkExtent2D swapChainExtent, uint32_t crrntFrame)
+		VkExtent2D swapChainExtent, uint32_t crrntFrame, GLFWwindow* window)
 	{
 		VkCommandBufferBeginInfo beginInfo{};
 		beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
@@ -1098,7 +1111,7 @@ namespace Engine {
 
 		vkCmdDrawIndexed(commandBuffers[cmdBufferIndex], static_cast<uint32_t>(indices.size()), 1, 0, 0, 0);
 
-		showImGuiOptions(cmdBufferIndex);
+		showImGuiOptions(cmdBufferIndex, window);
 
 		// Finishing up
 		vkCmdEndRenderPass(commandBuffers[cmdBufferIndex]);
